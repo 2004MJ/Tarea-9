@@ -1,0 +1,65 @@
+<odoo>
+
+  <record id="test_model_view_tree" model="ir.ui.view">
+    <field name="name">test.model.list</field>
+    <field name="model">test.model</field>
+    <field name="arch" type="xml">
+      <tree string="Lista de Prueba" editable="bottom">
+        <field name="name"/>
+        <field name="ex_field"/>
+        <field name="ex_field_2"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="test_model_view_form" model="ir.ui.view">
+    <field name="name">test.model.form</field>
+    <field name="model">test.model</field>
+    <field name="arch" type="xml">
+      <form string="Formulario de Prueba">
+        <sheet>
+          <div class="oe_title">
+             <h1>
+                <field name="name" placeholder="Nombre del registro..."/>
+             </h1>
+          </div>
+
+          <group>
+            <group>
+                <label for="ex_field" class="o_stat_text" string="Ejemplo Etiqueta"/>
+                <field name="ex_field" class="o_stat_value"/>
+            </group>
+            <group>
+                <field name="ex_field_2" class="mb16"/>
+                <field name="ex_field_3" invisible="1"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Descripción">
+              <field name="description"/>
+            </page>
+            <page string="Otra Página">
+              <group>
+                <field name="create_date" readonly="1"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="test_model_action" model="ir.actions.act_window">
+    <field name="name">Acción de Prueba</field>
+    <field name="res_model">test.model</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <menuitem id="menu_tarea9_root" name="Tarea 9 Vistas" sequence="10"/>
+  
+  <menuitem id="menu_tarea9_first_level" name="Navegación" parent="menu_tarea9_root">
+      <menuitem id="menu_test_model_action" action="test_model_action" name="Modelo de Prueba"/>
+  </menuitem>
+
+</odoo>
